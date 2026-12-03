@@ -87,7 +87,7 @@
     {% if messages %}
       {% for category, message in messages %}
         <div class="msg {{ category }}">{{ message }}</div>
-      {% endif %}
+      {% endfor %}
     {% endif %}
   {% endwith %}
 
@@ -112,7 +112,7 @@
             {{ "Close Form" if form_open else "Open Form" }}
           </button>
         </form>
-        <a class="btn-link" href="{{ url_for('admin_export_csv') }}">Export CSV</a>
+        <a class="btn-link" href="{{ url_for('export_csv') }}">Export CSV</a>
         <a class="btn-link" href="{{ url_for('index') }}">View User Form</a>
         <form method="POST" action="{{ url_for('admin_logout') }}" style="display: inline;">
           <button type="submit" class="btn-danger">Logout</button>
