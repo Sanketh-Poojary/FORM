@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Details</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    h1 { margin-top: 0; font-size: 1.4rem; }
+    .note { color: #475569; font-size: 0.92rem; margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .msg { padding: 10px 12px; border-radius: 6px; margin-bottom: 14px; font-size: 0.92rem; }
+    .success { background: #dcfce7; color: #166534; }
+    .error { background: #fee2e2; color: #991b1b; }
+    .footer-link { margin-top: 16px; text-align: center; font-size: 0.88rem; }
+    .footer-link a { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Information Form</h1>
+    <p class="note">
+      All fields below are optional. Submissions remain <strong>Pending</strong> until approved in the admin panel.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="msg {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if not form_open %}
+      <div class="msg error">This form is currently closed. Please check back later.</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('index') }}">
+      <div class="field">
+        <label for="name">Name (Optional)</label>
+        <input id="name" name="name" type="text" placeholder="Enter name" />
+      </div>
+
+      <div class="field">
+        <label for="class_name">Class (Optional)</label>
+        <input id="class_name" name="class_name" type="text" placeholder="Enter class" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email (Optional)</label>
+        <input id="email" name="email" type="email" placeholder="Enter email" />
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number (Optional)</label>
+        <input id="phone" name="phone" type="text" placeholder="Enter phone number" />
+      </div>
+
+      <button type="submit" {% if not form_open %}disabled{% endif %}>Submit</button>
+    </form>
+
+    <div class="footer-link">
+      <a href="{{ url_for('admin_dashboard') }}">Go to Admin Panel</a>
+    </div>
+  </div>
+</body>
+</html>
